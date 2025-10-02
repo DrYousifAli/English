@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفردات إنجليزية تفاعلية - Dr. Yousif Ali</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: right;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        header p {
+            margin-top: 5px;
+            font-size: 1.1em;
+        }
+        .word-grid {
+            display: grid;
+            gap: 20px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+        .word-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-right: 5px solid #28a745;
+        }
+        .word-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        .word-card h3 {
+            color: #007bff;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+            font-weight: 700;
+            direction: ltr;
+            text-align: left;
+        }
+        .word-card p {
+            color: #555;
+            font-size: 1.1em;
+            margin: 0;
+        }
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            background-color: #333;
+            color: white;
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+        @media (min-width: 600px) {
+            .word-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 25px;
+            }
+        }
+        @media (max-width: 599px) {
+            .word-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+            .word-card h3 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Dr. Yousif Ali</h1>
+        <p>مُعلّم المفردات الإنجليزية التفاعلية</p>
+    </header>
+
+    <main class="word-grid"></main>
+
+    <footer>
+        <p>&copy; 2024 Dr. Yousif Ali. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        const vocabulary = [
+            { en: "a fitness tracker", ar: "جهاز تعقّب اللياقة البدنية" },
+            { en: "an activity tracker", ar: "جهاز تعقّب النشاط" },
+            { en: "gym", ar: "نادي رياضي / صالة ألعاب" },
+            { en: "water sports", ar: "رياضات مائية" },
+            { en: "coffee shop", ar: "مقهى / كوفي شوب" },
+            { en: "martial arts", ar: "فنون قتالية" },
+            { en: "shopping", ar: "تسوق" },
+            { en: "social media", ar: "وسائل التواصل الاجتماعي" },
+            { en: "talk", ar: "محادثة / تحدث" },
+            { en: "running", ar: "جري" },
+            { en: "swimming", ar: "سباحة" },
+            { en: "smartphone", ar: "هاتف ذكي" },
+            { en: "fashion", ar: "موضة / أزياء" },
+            { en: "shopping for clothes", ar: "تسوق لشراء الملابس" },
+            { en: "karate", ar: "كاراتيه" },
+            { en: "judo", ar: "جودو" },
+            { en: "Kung Fu", ar: "كونغ فو" },
+            { en: "water skiing", ar: "تزلج على الماء" },
+            { en: "jet skiing", ar: "تزلج نفاث / جيت سكي" }
+        ];
+
+        const grid = document.querySelector('.word-grid');
+
+        function speakWord(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.pitch = 1;
+                utterance.rate = 1;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("عذرًا، خاصية النطق الصوتي غير مدعومة في متصفحك.");
+            }
+        }
+
+        function createWordCard(wordData) {
+            const card = document.createElement('div');
+            card.classList.add('word-card');
+            card.innerHTML = `<h3>${wordData.en}</h3><p>${wordData.ar}</p>`;
+            card.addEventListener('click', () => {
+                speakWord(wordData.en);
+            });
+            grid.appendChild(card);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            vocabulary.forEach(createWordCard);
+        });
+    </script>
+</body>
+</html>
